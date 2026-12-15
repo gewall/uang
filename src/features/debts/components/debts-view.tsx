@@ -1,13 +1,13 @@
 "use client";
 
-import { Check, ChevronDown, HandCoins, MoreVertical, Pencil, Plus, Trash2, X } from "lucide-react";
+import { Check, ChevronDown, HandCoins, Info, MoreVertical, Pencil, Plus, Trash2, X } from "lucide-react";
 import { useActionState, useCallback, useEffect, useState, useTransition } from "react";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { Field, MoneyInput } from "@/components/form-fields";
 import { PageHeader } from "@/components/page-header";
 import { ResponsiveDialog } from "@/components/responsive-dialog";
-import { Badge } from "@/components/ui/badge";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -396,9 +396,10 @@ function PaymentForm({ debt, today, onDone }: { debt: DebtItem; today: string; o
           <Input id="pay-note" name="note" maxLength={200} placeholder="mis. Cicilan ke-2" />
         </Field>
       </div>
-      <Badge variant="outline" className="justify-self-start">
-        Tidak mengubah saldo dompet — catat transaksinya terpisah bila perlu.
-      </Badge>
+      <Alert role="note">
+        <Info />
+        <AlertDescription>Tidak mengubah saldo dompet — catat transaksinya terpisah bila perlu.</AlertDescription>
+      </Alert>
       <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
         <Button type="button" variant="outline" onClick={() => onDone()}>
           Batal

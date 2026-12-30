@@ -6,6 +6,7 @@ import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle }
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { revokeOtherSessions, revokeSession } from "@/features/auth/actions";
 import { ChangePasswordForm } from "@/features/auth/components/change-password-form";
+import { isDemoUser } from "@/features/auth/demo";
 import { listActiveSessions } from "@/features/auth/queries";
 import { AppearanceSettings } from "@/features/settings/components/appearance-settings";
 import { requireUser } from "@/lib/auth/dal";
@@ -48,7 +49,11 @@ export default async function SettingsPage() {
             <CardDescription>Setelah diganti, semua device lain otomatis dikeluarkan.</CardDescription>
           </CardHeader>
           <CardContent>
-            <ChangePasswordForm />
+            {isDemoUser(user) ? (
+              <p className="text-sm text-muted-foreground">Password akun demo tidak bisa diganti.</p>
+            ) : (
+              <ChangePasswordForm />
+            )}
           </CardContent>
         </Card>
 

@@ -17,6 +17,17 @@ Dibuat oleh **[gewall](https://github.com/gewall)**
 
 ---
 
+## Demo
+
+Coba langsung di **<https://uang.gewall.my.id>**:
+
+| Username | Password |
+|---|---|
+| `demo` | `demo-uang-2026` |
+
+Semua datanya fiktif. Akun ini dipakai bersama dan bisa di-reset kapan saja, jadi jangan memasukkan data pribadi
+atau API key milikmu.
+
 ## Fitur
 
 | | |

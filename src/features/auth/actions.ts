@@ -11,6 +11,7 @@ import { burnPasswordCheck, hashPassword, verifyPassword } from "@/lib/auth/pass
 import { createSession, destroyCurrentSession, revokeAllSessions } from "@/lib/auth/session";
 import { getRequestMeta } from "@/lib/request";
 import { setThemeCookies } from "@/lib/theme-server";
+import { isDemoUser } from "./demo";
 import { isLoginLocked, LOGIN_LOCK_MINUTES } from "./rate-limit";
 import { changePasswordSchema, type FormState, loginSchema } from "./schema";
 
@@ -74,6 +75,8 @@ export async function logout(): Promise<void> {
 
 export async function changePassword(_prev: FormState, formData: FormData): Promise<FormState> {
   const user = await requireUser();
+  if (isDemoUser(user)) return { message: "Password akun demo tidak bisa diganti." };
+
   const parsed = changePasswordSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) {
     return { fieldErrors: parsed.error.flatten().fieldErrors };
